@@ -1,14 +1,14 @@
 package com.serilum.playertracking.cmds;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
-import com.natamus.collective.functions.PlayerFunctions;
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.PlayerFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.playertracking.util.Tracking;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.Blocks;
 public class CommandTrack {
 	   public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 			dispatcher.register(Commands.literal("track")
-					.requires((iCommandSender) -> iCommandSender.getEntity() instanceof Player)
 					.then(Commands.literal("help")
 					.executes((command) -> {
 						Player player = command.getSource().getPlayerOrException();
@@ -32,11 +31,11 @@ public class CommandTrack {
 						return 1;
 					}))
 					.then(Commands.literal("help")
-					.then(Commands.argument("page", IntegerArgumentType.integer(1, 5))
+					.then(Commands.argument("page", IntegerArgument.integer(1, 5))
 					.executes((command) -> {
 						Player player = command.getSource().getPlayerOrException();
 						
-						int page = IntegerArgumentType.getInteger(command, "page");
+						int page = IntegerArgument.getInteger(command, "page");
 						
 						if (page == 2) {
 							MessageFunctions.sendTranslatableMessage(player, "collective.playertracking.message.trackinghelppage2", true, ChatFormatting.DARK_GRAY);
@@ -70,7 +69,7 @@ public class CommandTrack {
 						return 1;
 					})))
 					.then(Commands.literal("help")
-					.then(Commands.argument("page", IntegerArgumentType.integer(3, 3))
+					.then(Commands.argument("page", IntegerArgument.integer(3, 3))
 					.then(Commands.literal("layout")
 					.executes((command) -> {
 						Player player = command.getSource().getPlayerOrException();
@@ -107,10 +106,10 @@ public class CommandTrack {
 						MessageFunctions.sendTranslatableMessage(player, "collective.playertracking.message.trackhelpmore", ChatFormatting.GRAY);
 						return 1;
 					}))
-					.then(Commands.argument("playerName", StringArgumentType.string())
+					.then(Commands.argument("playerName", StringArgument.string())
 					.executes((command) -> {
 						Player player = command.getSource().getPlayerOrException();
-						String playername = StringArgumentType.getString(command, "playerName");
+						String playername = StringArgument.getString(command, "playerName");
 						
 						Player other = PlayerFunctions.matchPlayer(player, playername);
 						if(other != null) {
